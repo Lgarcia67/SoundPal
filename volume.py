@@ -2,6 +2,8 @@
 import os
 import cv2 as cv
 import mediapipe as mp
+from mediapipe.tasks import python
+from mediapipe.tasks.python import vision
 import numpy as np
 import torch
 import torch.nn as nn
@@ -24,9 +26,11 @@ os.environ["PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION"] = "python"
 def main():
 
     # mediapipe
+    # TODO, UPDATE SOLUTIONS TO TASKS 
     mp_hands = mp.solutions.hands
     mp_draw  = mp.solutions.drawing_utils
     mp_style = mp.solutions.drawing_styles
+
     hands    = mp_hands.Hands(
         static_image_mode=False,
         max_num_hands=1,
